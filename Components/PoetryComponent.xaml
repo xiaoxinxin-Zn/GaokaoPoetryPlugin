@@ -6,11 +6,18 @@
     xmlns:local="clr-namespace:GaokaoPoetryPlugin.Components"
     x:Class="GaokaoPoetryPlugin.Components.PoetryComponent">
     <Grid>
-        <TextBlock x:Name="PoetryTextBlock"
-                   TextWrapping="Wrap"
-                   TextAlignment="Center"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   FontSize="14" />
+        <StackPanel VerticalAlignment="Center" Margin="8,4">
+            <TextBlock x:Name="PoetrySentenceTextBlock"
+                       TextWrapping="Wrap"
+                       TextAlignment="Left"
+                       FontWeight="SemiBold"
+                       FontSize="14" />
+            <TextBlock x:Name="PoetryMetaTextBlock"
+                       TextWrapping="NoWrap"
+                       TextAlignment="Right"
+                       Margin="0,3,0,0"
+                       Opacity="0.65"
+                       FontSize="12" />
+        </StackPanel>
     </Grid>
 </ci:ComponentBase>

@@ -13,8 +13,15 @@ public class PoetryComponentSettings : INotifyPropertyChanged
     private int _intervalSeconds = 30;
     private bool _showAuthor = true;
     private bool _showTitle = true;
+    private bool _showBook = true;
     private double _fontSize = 14;
     private bool _showOnlyRecitation = false;
+    private double _metaFontSize = 0;
+    private int _sentenceAlignIndex = 0;
+    private int _metaAlignIndex = 2;
+    private string _sentenceColor = "";
+    private string _metaColor = "";
+    private double _metaOpacity = 0.65;
 
     public int IntervalSeconds
     {
@@ -34,10 +41,59 @@ public class PoetryComponentSettings : INotifyPropertyChanged
         set { _showTitle = value; OnPropertyChanged(); }
     }
 
+    /// <summary>副标题中是否保留课本来源（如「[必修上]」）。</summary>
+    public bool ShowBook
+    {
+        get => _showBook;
+        set { _showBook = value; OnPropertyChanged(); }
+    }
+
     public double FontSize
     {
         get => _fontSize;
         set { _fontSize = value; OnPropertyChanged(); }
+    }
+
+    /// <summary>副标题（作者 / 篇目 / 册别）字号；为 0 时按主字号的 0.58 倍自动计算。</summary>
+    public double MetaFontSize
+    {
+        get => _metaFontSize;
+        set { _metaFontSize = value; OnPropertyChanged(); }
+    }
+
+    /// <summary>主句对齐方式：0 左对齐、1 居中、2 右对齐。</summary>
+    public int SentenceAlignIndex
+    {
+        get => _sentenceAlignIndex;
+        set { _sentenceAlignIndex = value; OnPropertyChanged(); }
+    }
+
+    /// <summary>副标题对齐方式：0 左对齐、1 居中、2 右对齐。</summary>
+    public int MetaAlignIndex
+    {
+        get => _metaAlignIndex;
+        set { _metaAlignIndex = value; OnPropertyChanged(); }
+    }
+
+    /// <summary>主句颜色（#RRGGBB / #AARRGGBB）；留空表示跟随主题。</summary>
+    public string SentenceColor
+    {
+        get => _sentenceColor;
+        set { _sentenceColor = value ?? ""; OnPropertyChanged(); }
+    }
+
+    /// <summary>副标题颜色（#RRGGBB / #AARRGGBB）；留空表示跟随主题。</summary>
+    public string MetaColor
+    {
+        get => _metaColor;
+        set { _metaColor = value ?? ""; OnPropertyChanged(); }
+    }
+
+    /// <summary>副标题整体透明度（0–1），在颜色之上再弱化一层。</summary>
+    public double MetaOpacity
+    {
+        get => _metaOpacity;
+        set { _metaOpacity = value; OnPropertyChanged(); }
     }
 
     /// <summary>仅展示高考背诵篇目（含指定段落）。</summary>
